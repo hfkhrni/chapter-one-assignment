@@ -1,19 +1,19 @@
-# Welcome to your Expo app 👋
+# Chapter One Assignment
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an [Expo](https://expo.dev) project that uses [Bun](https://bun.com/package-manager) for package management.
 
 ## Get started
 
 1. Install dependencies
 
    ```bash
-   npm install
+   bun install
    ```
 
 2. Start the app
 
    ```bash
-   npx expo start
+   bunx expo start
    ```
 
 In the output, you'll find options to open the app in a
@@ -21,30 +21,52 @@ In the output, you'll find options to open the app in a
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Expo Go](https://expo.dev/go)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+In the process, I used Expo Go and development builds.
 
-## Get a fresh project
+## Implemented Features
 
-When you're ready, run:
+### Required Features
 
-```bash
-npm run reset-project
-```
+1. **Task Management**: Add, edit, delete tasks with title and description fields
+2. **Task Completion**: Mark tasks as complete/incomplete with visual indicators (checkmark icons and strikethrough text)
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Additional Features
 
-## Learn more
+3. **Tagging System**: Multi-tag support with color-coded chips and space/backspace UX for fast tagging
+4. **Search Functionality**: Real-time search with debouncing, tag-priority search (exact/partial match), text search (title/description), and explicit tag search with "#" prefix
+5. **UI/UX Features**: Dark/light theme support, animated modal, floating action button (FAB) for adding tasks, task counters, empty states, and keyboard handling
+6. **Visual Design**: Color-coded tags with consistent hashing algorithm, contrast-aware text colors, and Ionicons integration
 
-To learn more about developing your project with Expo, look at the following resources:
+## Implementation Details
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**Technology Stack:**
 
-## Join the community
+- React Native with Expo Router framework
+- TypeScript for type safety
+- Component-based architecture with reusable components (TaskInput, TaskItem, TagChip, themed components)
 
-Join our community of developers creating universal apps.
+**State Management:**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- React hooks (useState, useEffect, useMemo) for local state management
+- Component state used to store tasks as per requirements (would prefer app storage for persistence between sessions)
+
+**Search Implementation:**
+
+- Advanced search with 200ms debouncing for performance optimization
+- Tag-priority search algorithm: exact tag matches > partial tag matches > text content matches
+- Explicit tag search support using "#" prefix
+- Real-time filtering with memoized results
+
+**Tag System:**
+
+- Custom tag color algorithm using hash function for consistent color assignment
+- 10-color palette with automatic contrast calculation for text readability
+- Unconventional UX: space key creates tags, backspace on empty input removes last tag
+
+**UI/UX Features:**
+
+- React Native Animated API for smooth modal transitions
+- Custom theme system with useThemeColor hook for dark/light mode support
+- Floating action button (FAB) with shadow effects
