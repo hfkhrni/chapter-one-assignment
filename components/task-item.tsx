@@ -1,4 +1,4 @@
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 import { useThemeColor } from '@/hooks/use-theme-color';
@@ -15,9 +15,10 @@ interface TaskItemProps {
   task: Task;
   onToggleComplete: (id: string) => void;
   onDelete: (id: string) => void;
+  onEdit: (task: Task) => void;
 }
 
-export function TaskItem({ task, onToggleComplete, onDelete }: TaskItemProps) {
+export function TaskItem({ task, onToggleComplete, onDelete, onEdit }: TaskItemProps) {
   const borderColor = useThemeColor({ light: '#e0e0e0', dark: '#333' }, 'text');
   const completedColor = useThemeColor({ light: '#999', dark: '#666' }, 'text');
   const iconColor = useThemeColor({ light: '#666', dark: '#aaa' }, 'text');
@@ -36,7 +37,11 @@ export function TaskItem({ task, onToggleComplete, onDelete }: TaskItemProps) {
         />
       </TouchableOpacity>
       
-      <View style={styles.contentContainer}>
+      <TouchableOpacity 
+        style={styles.contentContainer}
+        onPress={() => onEdit(task)}
+        activeOpacity={0.7}
+      >
         <ThemedText 
           style={[
             styles.title, 
@@ -55,7 +60,7 @@ export function TaskItem({ task, onToggleComplete, onDelete }: TaskItemProps) {
             {task.description}
           </ThemedText>
         ) : null}
-      </View>
+      </TouchableOpacity>
       
       <TouchableOpacity 
         style={styles.deleteButton}

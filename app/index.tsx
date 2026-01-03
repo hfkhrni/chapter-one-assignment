@@ -10,6 +10,7 @@ import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 export default function TaskManagerScreen() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const fabColor = useThemeColor({ light: "#007AFF", dark: "#0A84FF" }, "tint");
 
@@ -23,6 +24,19 @@ export default function TaskManagerScreen() {
     setTasks([newTask, ...tasks]);
   };
 
+  const handleEditTask = (id: string, title: string, description: string) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, title, description } : task
+      )
+    );
+  };
+
+  const handleOpenEdit = (task: Task) => {
+    setEditingTask(task);
+    setIsModalVisible(true);
+  };
+
   const handleToggleComplete = (id: string) => {
     setTasks(
       tasks.map((task) =>
@@ -33,6 +47,15 @@ export default function TaskManagerScreen() {
 
   const handleDeleteTask = (id: string) => {
     setTasks(tasks.filter((task) => task.id !== id));
+  };
+
+  const handleCloseModal = () => {
+    setIsModalVisible(false);
+    setEditingTask(null);
+  };
+
+  const handleOpenAddModal = () => {
+    setIsModalVisible(true);
   };
 
   return (
@@ -64,6 +87,7 @@ export default function TaskManagerScreen() {
               task={task}
               onToggleComplete={handleToggleComplete}
               onDelete={handleDeleteTask}
+              onEdit={handleOpenEdit}
             />
           ))
         )}
@@ -71,7 +95,7 @@ export default function TaskManagerScreen() {
 
       <TouchableOpacity
         style={[styles.fab, { backgroundColor: fabColor }]}
-        onPress={() => setIsModalVisible(true)}
+        onPress={handleOpenAddModal}
         activeOpacity={0.8}
       >
         <Ionicons name="add" size={32} color="#fff" />
@@ -79,8 +103,10 @@ export default function TaskManagerScreen() {
 
       <TaskInput
         visible={isModalVisible}
-        onClose={() => setIsModalVisible(false)}
+        onClose={handleCloseModal}
         onAddTask={handleAddTask}
+        editingTask={editingTask}
+        onEditTask={handleEditTask}
       />
     </ThemedView>
   );

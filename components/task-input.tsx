@@ -13,13 +13,28 @@ import {
 } from "react-native";
 import { ThemedText } from "./themed-text";
 
+export interface Task {
+  id: string;
+  title: string;
+  description: string;
+  completed: boolean;
+}
+
 interface TaskInputProps {
   visible: boolean;
   onClose: () => void;
   onAddTask: (title: string, description: string) => void;
+  editingTask?: Task | null;
+  onEditTask?: (id: string, title: string, description: string) => void;
 }
 
-export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
+export function TaskInput({
+  visible,
+  onClose,
+  onAddTask,
+  editingTask,
+  onEditTask,
+}: TaskInputProps) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const slideAnim = useRef(new Animated.Value(300)).current;
@@ -32,6 +47,18 @@ export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
     { light: "#007AFF", dark: "#0A84FF" },
     "tint"
   );
+
+  // populate inputs when editing a task
+  useEffect(() => {
+    if (visible && editingTask) {
+      setTitle(editingTask.title);
+      setDescription(editingTask.description);
+    } else if (!visible) {
+      // clear inputs when modal closes
+      setTitle("");
+      setDescription("");
+    }
+  }, [visible, editingTask]);
 
   useEffect(() => {
     if (visible) {
@@ -52,9 +79,13 @@ export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
     }
   }, [visible, slideAnim]);
 
-  const handleAddTask = () => {
+  const handleSubmit = () => {
     if (title.trim()) {
-      onAddTask(title.trim(), description.trim());
+      if (editingTask && onEditTask) {
+        onEditTask(editingTask.id, title.trim(), description.trim());
+      } else {
+        onAddTask(title.trim(), description.trim());
+      }
       setTitle("");
       setDescription("");
       onClose();
@@ -104,7 +135,7 @@ export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
                 value={title}
                 onChangeText={setTitle}
                 returnKeyType="done"
-                onSubmitEditing={handleAddTask}
+                onSubmitEditing={handleSubmit}
                 blurOnSubmit={false}
               />
 
@@ -143,10 +174,12 @@ export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
                       opacity: title.trim() ? 1 : 0.5,
                     },
                   ]}
-                  onPress={handleAddTask}
+                  onPress={handleSubmit}
                   disabled={!title.trim()}
                 >
-                  <ThemedText style={styles.addButtonText}>Add Task</ThemedText>
+                  <ThemedText style={styles.addButtonText}>
+                    {editingTask ? "Save Changes" : "Add Task"}
+                  </ThemedText>
                 </TouchableOpacity>
               </View>
             </Animated.View>
