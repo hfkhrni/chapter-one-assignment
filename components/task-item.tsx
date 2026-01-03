@@ -4,14 +4,7 @@ import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { TagChip, getTagColor } from "./tag-chip";
 import { ThemedText } from "./themed-text";
 import { ThemedView } from "./themed-view";
-
-export interface Task {
-  id: string;
-  title: string;
-  description: string;
-  completed: boolean;
-  tags: string[];
-}
+import { Task } from "@/types/task";
 
 interface TaskItemProps {
   task: Task;

@@ -1,8 +1,9 @@
 import { TaskInput } from "@/components/task-input";
-import { TaskItem, type Task } from "@/components/task-item";
+import { TaskItem } from "@/components/task-item";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useThemeColor } from "@/hooks/use-theme-color";
+import { Task } from "@/types/task";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
