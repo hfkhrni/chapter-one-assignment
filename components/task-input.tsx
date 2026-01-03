@@ -1,4 +1,5 @@
 import { useThemeColor } from "@/hooks/use-theme-color";
+import { Task } from "@/types/task";
 import { useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -13,7 +14,6 @@ import {
 } from "react-native";
 import { TagChip, getTagColor } from "./tag-chip";
 import { ThemedText } from "./themed-text";
-import { Task } from "@/types/task";
 
 interface TaskInputProps {
   visible: boolean;
@@ -75,7 +75,9 @@ export function TaskInput({
         friction: 10,
       }).start();
       // auto focus the title input when modal opens
-      setTimeout(() => titleInputRef.current?.focus(), 80);
+      const timeoutId = setTimeout(() => titleInputRef.current?.focus(), 80);
+
+      return () => clearTimeout(timeoutId);
     } else {
       Animated.timing(slideAnim, {
         toValue: 300,
