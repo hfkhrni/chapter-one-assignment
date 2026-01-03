@@ -38,11 +38,11 @@ export function TaskInput({ visible, onClose, onAddTask }: TaskInputProps) {
       Animated.spring(slideAnim, {
         toValue: 0,
         useNativeDriver: true,
-        tension: 65,
-        friction: 11,
+        tension: 80,
+        friction: 10,
       }).start();
       // auto focus the title input when modal opens
-      setTimeout(() => titleInputRef.current?.focus(), 100);
+      setTimeout(() => titleInputRef.current?.focus(), 80);
     } else {
       Animated.timing(slideAnim, {
         toValue: 300,
