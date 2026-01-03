@@ -14,20 +14,30 @@ export default function TaskManagerScreen() {
 
   const fabColor = useThemeColor({ light: "#007AFF", dark: "#0A84FF" }, "tint");
 
-  const handleAddTask = (title: string, description: string) => {
+  const handleAddTask = (
+    title: string,
+    description: string,
+    tags: string[]
+  ) => {
     const newTask: Task = {
       id: Date.now().toString(),
       title,
       description,
+      tags,
       completed: false,
     };
     setTasks([newTask, ...tasks]);
   };
 
-  const handleEditTask = (id: string, title: string, description: string) => {
+  const handleEditTask = (
+    id: string,
+    title: string,
+    description: string,
+    tags: string[]
+  ) => {
     setTasks(
       tasks.map((task) =>
-        task.id === id ? { ...task, title, description } : task
+        task.id === id ? { ...task, title, description, tags } : task
       )
     );
   };
